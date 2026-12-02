@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Website planner | Wedesign.web</title>
+  <meta name="description" content="Build a practical website plan in a few clicks. Explore the right pages, features and starting package for your South African business.">
+  <link rel="stylesheet" href="site.css?v=8">
+  <script src="site.js?v=2" defer></script>
+  <script src="planner.js?v=3" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="index.html" aria-label="Wedesign.web home"><img src="assets/design%20nobg.png" alt="Wedesign.web"></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav id="primary-navigation" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="planner.html" aria-current="page">Plan your site</a><a href="process.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span aria-hidden="true">◐</span></button><a class="btn" href="contact.html">Get a quote</a>
+  </nav>
+</header>
+<main class="wrap planner-page">
+  <section class="page-hero">
+    <p class="eyebrow">Plan first. Decide when you’re ready.</p>
+    <h1>Turn your website idea into a clear starting plan.</h1>
+    <p class="lead">Choose what you’re building and what matters most. You’ll get a practical outline and matching package—no sign-up, no pressure, and no personal details needed.</p>
+  </section>
+
+  <section class="planner-layout" aria-label="Interactive website planner">
+    <form class="planner-form" id="site-planner">
+      <fieldset class="planner-step">
+        <legend><span class="step-index">01</span><span>What are you building?</span></legend>
+        <div class="choice-grid choice-grid-three">
+          <label class="choice-card">
+            <input type="radio" name="site-type" value="business" checked>
+            <span class="choice-body"><b>Business website</b><small>Explain your services and earn trust.</small></span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="site-type" value="shop">
+            <span class="choice-body"><b>Online shop</b><small>Show products and take orders online.</small></span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="site-type" value="redesign">
+            <span class="choice-body"><b>Redesign</b><small>Give an existing site a better foundation.</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="planner-step">
+        <legend><span class="step-index">02</span><span>What should the site help you do?</span></legend>
+        <p class="field-hint">Pick any that fit. You can change these later.</p>
+        <div class="choice-grid choice-grid-two">
+          <label class="choice-card">
+            <input type="checkbox" name="goal" value="enquiries">
+            <span class="choice-body"><b>Get more enquiries</b><small>Make the next step obvious for customers.</small></span>
+          </label>
+          <label class="choice-card">
+            <input type="checkbox" name="goal" value="showcase">
+            <span class="choice-body"><b>Showcase my work</b><small>Present projects, photos or a portfolio.</small></span>
+          </label>
+          <label class="choice-card">
+            <input type="checkbox" name="goal" value="products">
+            <span class="choice-body"><b>Sell products</b><small>Let customers browse and buy online.</small></span>
+          </label>
+          <label class="choice-card">
+            <input type="checkbox" name="goal" value="bookings">
+            <span class="choice-body"><b>Take bookings</b><small>Appointments or other special features.</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="planner-step">
+        <legend><span class="step-index">03</span><span>How much content do you expect?</span></legend>
+        <div class="choice-grid choice-grid-three">
+          <label class="choice-card">
+            <input type="radio" name="page-count" value="small" checked>
+            <span class="choice-body"><b>Up to 3 pages</b><small>A focused, simple start.</small></span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="page-count" value="medium">
+            <span class="choice-body"><b>4–8 pages</b><small>More services, detail or sections.</small></span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="page-count" value="large">
+            <span class="choice-body"><b>More than 8</b><small>A larger or more tailored project.</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="planner-step">
+        <legend><span class="step-index">04</span><span>Where are you in the process?</span></legend>
+        <div class="readiness-options">
+          <label><input type="radio" name="readiness" value="ready" checked><span>I’m ready to get moving</span></label>
+          <label><input type="radio" name="readiness" value="preparing"><span>I’m getting my content together</span></label>
+          <label><input type="radio" name="readiness" value="exploring"><span>I’m still exploring options</span></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="plan-preview" aria-label="Your website plan">
+      <div class="plan-preview-top"><span class="preview-dot" aria-hidden="true"></span><span>Your working plan</span><span class="private-note">Nothing is sent</span></div>
+      <div id="plan-result" class="plan-result" aria-live="polite" aria-atomic="true"></div>
+      <div class="plan-actions">
+        <a class="btn plan-package-link" href="pricing.html#starter">Compare this package</a>
+        <button class="btn alt" type="button" id="download-plan">Download my plan</button>
+        <button class="text-button" type="button" id="print-plan">Print or save as PDF</button>
+      </div>
+      <p class="plan-disclaimer">This is a helpful starting point, not a binding quote. Final scope and pricing are confirmed before any work begins.</p>
+    </aside>
+  </section>
+
+  <section class="planner-reassurance">
+    <p class="eyebrow">You stay in control</p>
+    <h2>A good plan starts with the right questions—not a sales pitch.</h2>
+    <div class="reassurance-grid">
+      <p><b>Change it as you go.</b> Use the planner to compare directions; you’re not committing to anything.</p>
+      <p><b>Keep your notes.</b> Download or print your outline and come back to it whenever you’re ready.</p>
+      <p><b>Ask for a human review.</b> If your project needs something custom, we’ll help you work out the next step.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>© <span id="year">2026</span> Wedesign.web. Made in South Africa.</span><span>Package prices in ZAR; domain, hosting and third-party fees may be separate.</span>
+  <nav aria-label="Footer navigation"><a href="services.html">Services</a><a href="planner.html">Plan your site</a><a href="process.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+</footer>
+</body>
+</html>

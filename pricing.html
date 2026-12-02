@@ -1,0 +1,82 @@
+ !DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Website packages and pricing | Wedesign.web</title>
+  <meta name="description" content="Compare website packages for South African businesses, starting from R3,500. Use the extra-page estimator to explore your starting total.">
+  <link rel="stylesheet" href="site.css?v=8">
+  <script src="site.js?v=2" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="index.html" aria-label="Wedesign.web home"><img src="assets/design%20nobg.png" alt="Wedesign.web"></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav id="primary-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="planner.html">Plan your site</a><a href="process.html">How it works</a><a href="pricing.html" aria-current="page">Pricing</a><a href="faq.html">FAQ</a><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span aria-hidden="true">◐</span></button><a class="btn" href="contact.html">Get a quote</a></nav>
+</header>
+<main class="wrap">
+  <section class="page-hero">
+    <p class="eyebrow">Straightforward starting points</p>
+    <h1>Choose the right foundation—not the biggest package.</h1>
+    <p class="lead">Compare what’s included, then use the estimator to understand how extra pages change the starting total. All prices are once-off ZAR unless stated otherwise.</p>
+  </section>
+  <section class="pricing-content" id="packages">
+    <div class="plans">
+      <article class="plan" id="starter">
+        <h2>Starter</h2><div class="tag">For new and small businesses</div>
+        <div class="price">R3,500<small>once-off, from</small></div>
+        <ul><li>Up to 3 pages</li><li>Mobile-friendly design</li><li>Contact form and WhatsApp button</li><li>Basic Google setup</li><li>1 round of changes</li><li>Ready in about 1 week</li></ul>
+        <a class="btn alt" href="contact.html?plan=Starter" data-plan="Starter">Choose Starter</a>
+      </article>
+      <article class="plan pop" id="business">
+        <h2>Business</h2><div class="tag">Room to grow and explain more</div>
+        <div class="price">R7,500<small>once-off, from</small></div>
+        <ul><li>Up to 8 pages</li><li>Custom design with your branding</li><li>Local SEO and Google Business help</li><li>Photo gallery or blog</li><li>Business email setup</li><li>2 rounds of changes</li><li>Ready in 2 to 3 weeks</li></ul>
+        <a class="btn" href="contact.html?plan=Business" data-plan="Business">Choose Business</a>
+      </article>
+      <article class="plan" id="online-shop">
+        <h2>Online Shop</h2><div class="tag">For selling online</div>
+        <div class="price">R15,000<small>once-off, from</small></div>
+        <ul><li>Full online store</li><li>PayFast or Yoco payments</li><li>Product setup and categories</li><li>Delivery and order emails</li><li>Training on managing your shop</li><li>Ready in 3 to 5 weeks</li></ul>
+        <a class="btn alt" href="contact.html?plan=Online%20Shop" data-plan="Online Shop">Choose Online Shop</a>
+      </article>
+      <article class="plan" id="extra-pages">
+        <h2>Extra Pages</h2><div class="tag">Add to any website package</div>
+        <div class="price">From R750<small>per page, once-off</small></div>
+        <ul><li>Starter: R850 per page</li><li>Business: R750 per page</li><li>Online Shop: R1,250 per shop page</li><li>Keep growing your site as your business grows</li></ul>
+        <a class="btn alt" href="contact.html?plan=Custom">Ask about extra pages</a>
+      </article>
+    </div>
+    <section class="estimate-box" aria-labelledby="estimate-heading">
+      <div>
+        <p class="eyebrow">A quick, transparent estimate</p>
+        <h2 id="estimate-heading">See how extra pages affect your total.</h2>
+        <p class="lead">Pick a package and add any pages beyond its included allowance. You can adjust the numbers without submitting your details.</p>
+      </div>
+      <div class="estimate-controls">
+        <label for="estimate-plan">Website package
+          <select id="estimate-plan">
+            <option value="Starter" data-base="3500" data-page-rate="850">Starter — R3,500</option>
+            <option value="Business" data-base="7500" data-page-rate="750">Business — R7,500</option>
+            <option value="Online Shop" data-base="15000" data-page-rate="1250">Online Shop — R15,000</option>
+          </select>
+        </label>
+        <label for="estimate-pages">Extra pages
+          <input id="estimate-pages" type="number" min="0" max="20" step="1" value="0" inputmode="numeric">
+        </label>
+        <div class="estimate-output" aria-live="polite" aria-atomic="true">
+          <div><p class="field-hint">Estimated starting total</p><p class="estimate-total" id="estimate-total">R3,500</p></div>
+          <p class="estimate-breakdown" id="estimate-breakdown">R3,500 package + no extra pages</p>
+        </div>
+        <p class="estimate-fineprint">Extra page rates are Starter R850, Business R750 and Online Shop R1,250 per shop page. This estimate excludes domain, hosting, payment-provider fees and any custom functionality. Final scope and price are confirmed in writing.</p>
+      </div>
+    </section>
+    <div class="addons" id="care">
+      <p><b>Optional website care from R350/month:</b> hosting, backups, security updates and up to one hour of changes. Domain renewal and third-party services are separate. Ask us to confirm what your setup needs.</p>
+      <p>Need bookings, a members area or a custom integration? <a href="contact.html?plan=Custom">Discuss a tailored scope</a> before choosing a package.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© <span id="year">2026</span> Wedesign.web. Made in South Africa.</span><span>Package prices in ZAR; domain, hosting and third-party fees may be separate.</span><nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="planner.html">Plan your site</a><a href="process.html">How it works</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav></footer>
+</body>
+</html>
