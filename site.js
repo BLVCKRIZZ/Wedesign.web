@@ -1,6 +1,150 @@
 (function () {
   "use strict";
 
+  var cookieKey = "wedesign-cookie-consent";
+
+  function readCookieConsent() {
+    try {
+      return JSON.parse(window.localStorage.getItem(cookieKey));
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveCookieConsent(consent) {
+    consent.updatedAt = new Date().toISOString();
+    consent.version = 1;
+    try {
+      window.localStorage.setItem(cookieKey, JSON.stringify(consent));
+    } catch (error) {
+      console.warn("Cookie preferences could not be saved.", error);
+    }
+  }
+
+  function openCookiePreferences() {
+    var dialog = document.getElementById("cookie-preferences");
+    if (!dialog) return;
+    var consent = readCookieConsent();
+    var analytics = document.getElementById("analytics-cookies");
+    var marketing = document.getElementById("marketing-cookies");
+    if (analytics) analytics.checked = consent ? Boolean(consent.analytics) : false;
+    if (marketing) marketing.checked = consent ? Boolean(consent.marketing) : false;
+    dialog.hidden = false;
+    var heading = document.getElementById("cookie-preferences-heading");
+    if (heading) heading.focus();
+  }
+
+  function closeCookiePreferences() {
+    var dialog = document.getElementById("cookie-preferences");
+    if (dialog) dialog.hidden = true;
+  }
+
+  var cookieConsent = readCookieConsent();
+  if (!document.getElementById("cookie-banner")) {
+    var banner = document.createElement("aside");
+    banner.id = "cookie-banner";
+    banner.className = "cookie-banner";
+    banner.setAttribute("role", "region");
+    banner.setAttribute("aria-label", "Cookie consent");
+    banner.hidden = Boolean(cookieConsent);
+    banner.innerHTML =
+      '<div class="cookie-banner-copy">' +
+        '<strong>Cookie choices</strong>' +
+        '<p>We use essential browser storage to remember your theme and consent choices. Optional analytics or marketing cookies are not currently used.</p>' +
+      '</div>' +
+      '<div class="cookie-banner-actions">' +
+        '<button type="button" class="btn" id="accept-cookies">Accept all</button>' +
+        '<button type="button" class="btn alt" id="reject-cookies">Reject optional</button>' +
+        '<button type="button" class="text-button" id="customise-cookies">Cookie settings</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+  }
+
+  var preferences = document.createElement("section");
+  preferences.id = "cookie-preferences";
+  preferences.className = "cookie-preferences";
+  preferences.hidden = true;
+  preferences.setAttribute("role", "dialog");
+  preferences.setAttribute("aria-modal", "true");
+  preferences.setAttribute("aria-labelledby", "cookie-preferences-heading");
+  preferences.innerHTML =
+    '<div class="cookie-preferences-card">' +
+      '<p class="eyebrow">Privacy controls</p>' +
+      '<h2 id="cookie-preferences-heading" tabindex="-1">Cookie settings</h2>' +
+      '<div class="cookie-category"><strong>Essential</strong><p>Required to remember privacy choices and your selected theme. Always active.</p><span>Always active</span></div>' +
+      '<label class="cookie-category"><span><strong>Analytics</strong><small>Measure anonymous usage so we can improve the website.</small></span><input id="analytics-cookies" type="checkbox"></label>' +
+      '<label class="cookie-category"><span><strong>Marketing</strong><small>Personalised advertising or remarketing, when used in future.</small></span><input id="marketing-cookies" type="checkbox"></label>' +
+      '<div class="cookie-preferences-actions">' +
+        '<button type="button" class="btn" id="save-cookie-preferences">Save choices</button>' +
+        '<button type="button" class="text-button" id="close-cookie-preferences">Close</button>' +
+      '</div>' +
+      '<p class="cookie-preferences-note">Read the <a href="privacy.html">Privacy Notice</a> and <a href="cookies.html">Cookie Policy</a>.</p>' +
+    '</div>';
+  document.body.appendChild(preferences);
+
+  var acceptCookies = document.getElementById("accept-cookies");
+  var rejectCookies = document.getElementById("reject-cookies");
+  var customiseCookies = document.getElementById("customise-cookies");
+  var savePreferences = document.getElementById("save-cookie-preferences");
+  var closePreferences = document.getElementById("close-cookie-preferences");
+
+  if (acceptCookies) acceptCookies.addEventListener("click", function () {
+    saveCookieConsent({ necessary: true, analytics: true, marketing: true });
+    document.getElementById("cookie-banner").hidden = true;
+    closeCookiePreferences();
+  });
+  if (rejectCookies) rejectCookies.addEventListener("click", function () {
+    saveCookieConsent({ necessary: true, analytics: false, marketing: false });
+    document.getElementById("cookie-banner").hidden = true;
+    closeCookiePreferences();
+  });
+  if (customiseCookies) customiseCookies.addEventListener("click", openCookiePreferences);
+  if (savePreferences) savePreferences.addEventListener("click", function () {
+    var analytics = document.getElementById("analytics-cookies");
+    var marketing = document.getElementById("marketing-cookies");
+    saveCookieConsent({
+      necessary: true,
+      analytics: analytics ? analytics.checked : false,
+      marketing: marketing ? marketing.checked : false
+    });
+    document.getElementById("cookie-banner").hidden = true;
+    closeCookiePreferences();
+  });
+  if (closePreferences) closePreferences.addEventListener("click", closeCookiePreferences);
+  document.querySelectorAll("[data-cookie-settings]").forEach(function (button) {
+    button.addEventListener("click", openCookiePreferences);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeCookiePreferences();
+  });
+
+  document.querySelectorAll("footer").forEach(function (footer) {
+    if (!footer.querySelector("[data-cookie-settings]")) {
+      var settings = document.createElement("button");
+      settings.type = "button";
+      settings.className = "text-button cookie-settings-link";
+      settings.setAttribute("data-cookie-settings", "");
+      settings.textContent = "Cookie settings";
+      settings.addEventListener("click", openCookiePreferences);
+      footer.appendChild(settings);
+    }
+    var nav = footer.querySelector("nav");
+    if (nav) {
+      [
+        ["Privacy", "privacy.html"],
+        ["Cookies", "cookies.html"],
+        ["Terms", "terms.html"]
+      ].forEach(function (item) {
+        if (!nav.querySelector('a[href="' + item[1] + '"]')) {
+          var link = document.createElement("a");
+          link.href = item[1];
+          link.textContent = item[0];
+          nav.appendChild(link);
+        }
+      });
+    }
+  });
+
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
@@ -174,7 +318,8 @@
       event.preventDefault();
       var data = new FormData(form);
       var body = "Name: " + data.get("name") + "\nEmail: " + data.get("email") +
-        "\nPackage: " + data.get("plan") + "\n\n" + data.get("msg");
+        "\nPackage: " + data.get("plan") + "\nConsent to be contacted: Yes" +
+        "\n\n" + data.get("msg");
       window.location.href = "mailto:hello@wedesign.web?subject=" +
         encodeURIComponent("Quote request from " + data.get("name")) +
         "&body=" + encodeURIComponent(body);
@@ -206,7 +351,7 @@
     updateEstimate();
   }
 
-  var revealSelector = "main > section:not(.page-hero), .trust-strip, .home-story-card, .home-services .item, .home-process .steps li, .services-grid .item, .plan, .faq-list details, .estimate-box, .home-planner, .home-about, .contact-form-card, .contact-aside";
+  var revealSelector = "main > section:not(.page-hero), .trust-strip, .home-goal-row, .home-services .item, .home-process .steps li, .services-grid .item, .plan, .faq-list details, .estimate-box, .home-planner, .home-about, .contact-form-card, .contact-aside";
   var revealItems = document.querySelectorAll(revealSelector);
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduceMotion) {

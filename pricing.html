@@ -1,52 +1,79 @@
- !DOCTYPE html>
-<html lang="en-ZA">
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Website packages and pricing | Wedesign.web</title>
-  <meta name="description" content="Compare website packages for South African businesses, starting from R3,500. Use the extra-page estimator to explore your starting total.">
-  <link rel="stylesheet" href="site.css?v=8">
-  <script src="site.js?v=2" defer></script>
+  <meta name="description" content="Compare website packages for businesses worldwide, starting from R3,500 ZAR. Use the extra-page estimator to explore your starting total.">
+  <link rel="icon" href="assets/wedesign-icon.ico" sizes="any">
+  <link rel="icon" href="assets/wedesign-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/wedesign-favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/wedesign-icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="site.css?v=39">
+  <script src="site.js?v=14" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="wrap">
-  <a class="logo" href="index.html" aria-label="Wedesign.web home"><img src="assets/design%20nobg.png" alt="Wedesign.web"></a>
+  <a class="logo" href="index.html" aria-label="Wedesign.web home"><picture><source srcset="assets/wedesign-logo.webp" type="image/webp"><img src="assets/design%20nobg.png" alt="Wedesign.web" width="1408" height="768"></picture></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
   <nav id="primary-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="planner.html">Plan your site</a><a href="process.html">How it works</a><a href="pricing.html" aria-current="page">Pricing</a><a href="faq.html">FAQ</a><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span aria-hidden="true">◐</span></button><a class="btn" href="contact.html">Get a quote</a></nav>
 </header>
-<main class="wrap">
+<main class="wrap" id="main-content">
   <section class="page-hero">
     <p class="eyebrow">Straightforward starting points</p>
     <h1>Choose the right foundation—not the biggest package.</h1>
     <p class="lead">Compare what’s included, then use the estimator to understand how extra pages change the starting total. All prices are once-off ZAR unless stated otherwise.</p>
   </section>
   <section class="pricing-content" id="packages">
-    <div class="plans">
-      <article class="plan" id="starter">
-        <h2>Starter</h2><div class="tag">For new and small businesses</div>
-        <div class="price">R3,500<small>once-off, from</small></div>
-        <ul><li>Up to 3 pages</li><li>Mobile-friendly design</li><li>Contact form and WhatsApp button</li><li>Basic Google setup</li><li>1 round of changes</li><li>Ready in about 1 week</li></ul>
-        <a class="btn alt" href="contact.html?plan=Starter" data-plan="Starter">Choose Starter</a>
-      </article>
-      <article class="plan pop" id="business">
-        <h2>Business</h2><div class="tag">Room to grow and explain more</div>
-        <div class="price">R7,500<small>once-off, from</small></div>
-        <ul><li>Up to 8 pages</li><li>Custom design with your branding</li><li>Local SEO and Google Business help</li><li>Photo gallery or blog</li><li>Business email setup</li><li>2 rounds of changes</li><li>Ready in 2 to 3 weeks</li></ul>
-        <a class="btn" href="contact.html?plan=Business" data-plan="Business">Choose Business</a>
-      </article>
-      <article class="plan" id="online-shop">
-        <h2>Online Shop</h2><div class="tag">For selling online</div>
-        <div class="price">R15,000<small>once-off, from</small></div>
-        <ul><li>Full online store</li><li>PayFast or Yoco payments</li><li>Product setup and categories</li><li>Delivery and order emails</li><li>Training on managing your shop</li><li>Ready in 3 to 5 weeks</li></ul>
-        <a class="btn alt" href="contact.html?plan=Online%20Shop" data-plan="Online Shop">Choose Online Shop</a>
-      </article>
-      <article class="plan" id="extra-pages">
-        <h2>Extra Pages</h2><div class="tag">Add to any website package</div>
-        <div class="price">From R750<small>per page, once-off</small></div>
-        <ul><li>Starter: R850 per page</li><li>Business: R750 per page</li><li>Online Shop: R1,250 per shop page</li><li>Keep growing your site as your business grows</li></ul>
-        <a class="btn alt" href="contact.html?plan=Custom">Ask about extra pages</a>
-      </article>
+    <div class="pricing-table-scroll" role="region" aria-label="Compare website packages" tabindex="0">
+      <table class="pricing-table">
+        <caption class="sr-only">Website package prices, inclusions, and delivery timeframes</caption>
+        <thead>
+          <tr><th scope="col">Package</th><th scope="col">Starting price</th><th scope="col">Included</th><th scope="col">Guide timeline</th><th scope="col"><span class="sr-only">Choose a package</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="starter" scope="row">Starter<small>For new and small businesses</small></th>
+            <td class="table-price">R3,500<small>once-off, from</small></td>
+            <td><ul><li>Up to 3 pages</li><li>Mobile-friendly design</li><li>Contact form and WhatsApp button</li><li>Basic Google setup</li><li>1 round of changes</li></ul></td>
+            <td>About 1 week</td>
+            <td><a class="btn alt" href="contact.html?plan=Starter" data-plan="Starter">Choose Starter</a></td>
+          </tr>
+          <tr>
+            <th id="business" scope="row">Business<small>Room to grow and explain more</small></th>
+            <td class="table-price">R7,500<small>once-off, from</small></td>
+            <td><ul><li>Up to 8 pages</li><li>Custom design with your branding</li><li>Local SEO and Google Business help</li><li>Photo gallery or blog</li><li>Business email setup</li><li>2 rounds of changes</li></ul></td>
+            <td>2 to 3 weeks</td>
+            <td><a class="btn" href="contact.html?plan=Business" data-plan="Business">Choose Business</a></td>
+          </tr>
+          <tr>
+            <th id="online-shop" scope="row">Online Shop<small>For selling online</small></th>
+            <td class="table-price">R15,000<small>once-off, from</small></td>
+            <td><ul><li>Static or hosted store integration</li><li>PayFast or Yoco payment setup</li><li>Product pages and categories</li><li>Delivery and order messaging</li><li>Third-party platform handover</li></ul></td>
+            <td>3 to 5 weeks</td>
+            <td><a class="btn alt" href="contact.html?plan=Online%20Shop" data-plan="Online Shop">Choose Online Shop</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+    <section class="extra-pages" id="extra-pages" aria-labelledby="extra-pages-heading">
+      <div>
+        <p class="eyebrow">Add to any package</p>
+        <h2 id="extra-pages-heading">Extra pages</h2>
+        <p>Keep growing your site as your business grows. Extra pages are priced once-off.</p>
+        <a class="btn alt" href="contact.html?plan=Custom">Ask about extra pages</a>
+      </div>
+      <table class="extra-page-rates">
+        <caption class="sr-only">Extra page prices by package</caption>
+        <tbody>
+          <tr><th scope="row">Starter</th><td>R850 per page</td></tr>
+          <tr><th scope="row">Business</th><td>R750 per page</td></tr>
+          <tr><th scope="row">Online Shop</th><td>R1,250 per shop page</td></tr>
+        </tbody>
+      </table>
+    </section>
     <section class="estimate-box" aria-labelledby="estimate-heading">
       <div>
         <p class="eyebrow">A quick, transparent estimate</p>
@@ -77,6 +104,6 @@
     </div>
   </section>
 </main>
-<footer class="wrap"><span>© <span id="year">2026</span> Wedesign.web. Made in South Africa.</span><span>Package prices in ZAR; domain, hosting and third-party fees may be separate.</span><nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="planner.html">Plan your site</a><a href="process.html">How it works</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav></footer>
+<footer class="wrap"><span>© <span id="year">2026</span> Wedesign.web. Professional websites for businesses worldwide.</span><span>Starting prices in ZAR; domain, hosting and third-party fees may be separate.</span><nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="planner.html">Plan your site</a><a href="process.html">How it works</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav></footer>
 </body>
 </html>

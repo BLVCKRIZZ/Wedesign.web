@@ -1,0 +1,23 @@
+{
+  "name": "Wedesign.web",
+  "short_name": "Wedesign",
+  "description": "Professional website design for businesses worldwide.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#18202a",
+  "icons": [
+    {
+      "src": "/assets/wedesign-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/wedesign-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

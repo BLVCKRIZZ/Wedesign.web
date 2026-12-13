@@ -1,23 +1,29 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Website planner | Wedesign.web</title>
-  <meta name="description" content="Build a practical website plan in a few clicks. Explore the right pages, features and starting package for your South African business.">
-  <link rel="stylesheet" href="site.css?v=8">
-  <script src="site.js?v=2" defer></script>
-  <script src="planner.js?v=3" defer></script>
+  <meta name="description" content="Build a practical website plan in a few clicks. Explore the right pages, features and starting package for your business.">
+  <link rel="icon" href="assets/wedesign-icon.ico" sizes="any">
+  <link rel="icon" href="assets/wedesign-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/wedesign-favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/wedesign-icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="site.css?v=39">
+  <script src="site.js?v=14" defer></script>
+  <script src="planner.js?v=4" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="wrap">
-  <a class="logo" href="index.html" aria-label="Wedesign.web home"><img src="assets/design%20nobg.png" alt="Wedesign.web"></a>
+  <a class="logo" href="index.html" aria-label="Wedesign.web home"><picture><source srcset="assets/wedesign-logo.webp" type="image/webp"><img src="assets/design%20nobg.png" alt="Wedesign.web" width="1408" height="768"></picture></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
   <nav id="primary-navigation" aria-label="Main navigation">
     <a href="index.html">Home</a><a href="services.html">Services</a><a href="planner.html" aria-current="page">Plan your site</a><a href="process.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span aria-hidden="true">◐</span></button><a class="btn" href="contact.html">Get a quote</a>
   </nav>
 </header>
-<main class="wrap planner-page">
+<main class="wrap planner-page" id="main-content">
   <section class="page-hero">
     <p class="eyebrow">Plan first. Decide when you’re ready.</p>
     <h1>Turn your website idea into a clear starting plan.</h1>
@@ -93,6 +99,25 @@
           <label><input type="radio" name="readiness" value="exploring"><span>I’m still exploring options</span></label>
         </div>
       </fieldset>
+
+      <fieldset class="planner-step">
+        <legend><span class="step-index">05</span><span>What visual material do you already have?</span></legend>
+        <p class="field-hint">Choose all that apply. Professional-quality originals work best; WebP, JPEG or PNG files are accepted.</p>
+        <div class="choice-grid choice-grid-three">
+          <label class="choice-card">
+            <input type="checkbox" name="media" value="logo">
+            <span class="choice-body"><b>A logo</b><small>SVG or transparent PNG preferred.</small></span>
+          </label>
+          <label class="choice-card">
+            <input type="checkbox" name="media" value="photos">
+            <span class="choice-body"><b>Business photos</b><small>Original, clear and not heavily compressed.</small></span>
+          </label>
+          <label class="choice-card">
+            <input type="checkbox" name="media" value="products">
+            <span class="choice-body"><b>Product images</b><small>High-resolution JPEG, PNG or WebP files.</small></span>
+          </label>
+        </div>
+      </fieldset>
     </form>
 
     <aside class="plan-preview" aria-label="Your website plan">
@@ -118,7 +143,7 @@
   </section>
 </main>
 <footer class="wrap">
-  <span>© <span id="year">2026</span> Wedesign.web. Made in South Africa.</span><span>Package prices in ZAR; domain, hosting and third-party fees may be separate.</span>
+  <span>© <span id="year">2026</span> Wedesign.web. Professional websites for businesses worldwide.</span><span>Starting prices in ZAR; domain, hosting and third-party fees may be separate.</span>
   <nav aria-label="Footer navigation"><a href="services.html">Services</a><a href="planner.html">Plan your site</a><a href="process.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
 </footer>
 </body>
