@@ -575,6 +575,12 @@
     projectMessage.value = params.get("summary");
   }
 
+  var plannerAttachment = document.getElementById("planner-attachment");
+  if (plannerAttachment && params.has("plan") && params.has("quote")) {
+    plannerAttachment.textContent = "Planner details attached: " + params.get("plan") + " — " + params.get("quote");
+    plannerAttachment.hidden = false;
+  }
+
   document.querySelectorAll("[data-plan]").forEach(function (link) {
     link.addEventListener("click", function () {
       if (plan) plan.value = link.dataset.plan;
@@ -586,11 +592,22 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var data = new FormData(form);
-      var body = "Name: " + data.get("name") + "\nEmail: " + data.get("email") +
-        "\nPackage: " + data.get("plan") + "\nConsent to be contacted: Yes" +
-        "\n\n" + data.get("msg");
+      var bodyParts = [
+        "Name: " + data.get("name"),
+        "Email: " + data.get("email"),
+        "Package: " + data.get("plan"),
+        "Consent to be contacted: Yes"
+      ];
+      if (params.has("quote")) bodyParts.push("Estimated quote: " + params.get("quote"));
+      if (params.has("pages")) bodyParts.push("Expected size: " + params.get("pages"));
+      if (params.has("readiness")) bodyParts.push("Content readiness: " + params.get("readiness"));
+      if (params.has("summary")) bodyParts.push("Website planner details:\n" + params.get("summary"));
+      bodyParts.push("Project message:\n" + data.get("msg"));
+      var body = bodyParts.join("\n");
+      var subject = "Quote request from " + data.get("name");
+      if (params.has("plan")) subject += " - " + params.get("plan");
       window.location.href = "mailto:info.wedesign.web@gmail.com?subject=" +
-        encodeURIComponent("Quote request from " + data.get("name")) +
+        encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body);
     });
   }

@@ -258,6 +258,7 @@
       quoteParams.set("siteType", type);
       quoteParams.set("pages", pageLabels[pageCount]);
       quoteParams.set("readiness", readinessLabels[readiness]);
+      quoteParams.set("quote", packageName === "Custom" ? "Custom scope - price confirmed after review" : "From R" + details.price.toLocaleString("en-ZA"));
       if (goals.length) {
         goals.forEach(function (goal) {
           quoteParams.append("goal", goal);
@@ -270,7 +271,7 @@
       }
       quoteParams.set("summary",
         "I would like a " + typeLabels[type].toLowerCase() +
-        " (" + pageLabels[pageCount].toLower() + "). " +
+        " (" + pageLabels[pageCount].toLowerCase() + "). " +
         (goals.length ? "My priorities are: " + goals.map(function (goal) { return goalLabels[goal].toLowerCase(); }).join(", ") + ". " : "") +
         "Content readiness: " + readinessLabels[readiness].toLowerCase() + "." +
         (media.length ? " I already have " + media.map(function (item) { return mediaLabels[item].toLowerCase(); }).join(", ") + "." : "")
