@@ -1,6 +1,155 @@
 (function () {
   "use strict";
 
+  var scrollProgress = document.createElement("div");
+  scrollProgress.className = "scroll-progress";
+  scrollProgress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(scrollProgress);
+
+  var updateScrollProgress = function () {
+    var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+    scrollProgress.style.transform = "scaleX(" + Math.max(0, Math.min(1, progress)) + ")";
+  };
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+  window.addEventListener("resize", updateScrollProgress);
+  updateScrollProgress();
+
+  var chatWidget = document.createElement("aside");
+  chatWidget.className = "chat-widget";
+  chatWidget.setAttribute("aria-label", "Wedesign website assistant");
+  chatWidget.innerHTML =
+    '<button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Open website assistant">' +
+      '<span class="chat-launcher-icon" aria-hidden="true"></span>' +
+      '<span class="chat-launcher-label">Ask us</span>' +
+    '</button>' +
+    '<section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>' +
+      '<header class="chat-header">' +
+        '<div><p>Wedesign assistant</p><strong id="chat-title">How can we help?</strong></div>' +
+        '<button class="chat-close" type="button" aria-label="Close website assistant">×</button>' +
+      '</header>' +
+      '<div class="chat-messages" aria-live="polite" aria-relevant="additions">' +
+        '<div class="chat-message chat-message-assistant"><p>Hi! I can help you choose a package, understand the process or map out the right website plan.</p></div>' +
+      '</div>' +
+      '<div class="chat-quick-actions" aria-label="Suggested questions">' +
+        '<button type="button" data-chat-prompt="Which package is right for a small business?">Choose a package</button>' +
+        '<button type="button" data-chat-prompt="How does the website process work?">How it works</button>' +
+        '<button type="button" data-chat-prompt="Help me plan a website for my business.">Plan a website</button>' +
+      '</div>' +
+      '<form class="chat-form">' +
+        '<label class="sr-only" for="chat-input">Message the Wedesign assistant</label>' +
+        '<textarea id="chat-input" rows="1" maxlength="1200" placeholder="Ask a question…" required></textarea>' +
+        '<button type="submit" aria-label="Send message"><span aria-hidden="true">↗</span></button>' +
+      '</form>' +
+    '</section>';
+  document.body.appendChild(chatWidget);
+
+  var chatLauncher = chatWidget.querySelector(".chat-launcher");
+  var chatPanel = chatWidget.querySelector(".chat-panel");
+  var chatClose = chatWidget.querySelector(".chat-close");
+  var chatForm = chatWidget.querySelector(".chat-form");
+  var chatInput = chatWidget.querySelector("#chat-input");
+  var chatMessages = chatWidget.querySelector(".chat-messages");
+  var chatHistory = [];
+  var chatBusy = false;
+
+  function setChatOpen(open) {
+    chatPanel.hidden = !open;
+    chatLauncher.setAttribute("aria-expanded", String(open));
+    chatLauncher.setAttribute("aria-label", open ? "Close website assistant" : "Open website assistant");
+    chatWidget.classList.toggle("is-open", open);
+    if (open) window.setTimeout(function () { chatInput.focus(); }, 100);
+  }
+
+  function appendChatMessage(role, text) {
+    var message = document.createElement("div");
+    message.className = "chat-message chat-message-" + role;
+    var paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    message.appendChild(paragraph);
+    chatMessages.appendChild(message);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function sendChatMessage(text) {
+    var message = text.trim();
+    if (!message || chatBusy) return;
+    chatBusy = true;
+    appendChatMessage("user", message);
+    chatHistory.push({ role: "user", content: message });
+    chatInput.value = "";
+    chatInput.disabled = true;
+    chatInput.style.height = "";
+
+    var typing = document.createElement("div");
+    typing.className = "chat-message chat-message-assistant chat-typing";
+    typing.setAttribute("aria-label", "Assistant is typing");
+    typing.innerHTML = "<span></span><span></span><span></span>";
+    chatMessages.appendChild(typing);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    var endpoint = document.querySelector('meta[name="chat-api-url"]');
+    var apiUrl = endpoint ? endpoint.content : "/api/chat";
+    fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: message, history: chatHistory.slice(0, -1) })
+    })
+      .then(function (response) {
+        return response.json().catch(function () {
+          throw new Error("The assistant could not respond.");
+        }).then(function (payload) {
+          if (!response.ok) throw new Error(payload.error || "The assistant is temporarily unavailable.");
+          return payload;
+        });
+      })
+      .then(function (payload) {
+        typing.remove();
+        var reply = payload.reply || "How else can I help?";
+        appendChatMessage("assistant", reply);
+        chatHistory.push({ role: "assistant", content: reply });
+      })
+      .catch(function (error) {
+        typing.remove();
+        appendChatMessage("assistant", error.message || "The assistant is temporarily unavailable.");
+      })
+      .finally(function () {
+        chatBusy = false;
+        chatInput.disabled = false;
+      });
+  }
+
+  chatLauncher.addEventListener("click", function () {
+    setChatOpen(chatPanel.hidden);
+  });
+  chatClose.addEventListener("click", function () { setChatOpen(false); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !chatPanel.hidden) {
+      setChatOpen(false);
+      chatLauncher.focus();
+    }
+  });
+  chatForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    sendChatMessage(chatInput.value);
+  });
+  chatInput.addEventListener("input", function () {
+    chatInput.style.height = "auto";
+    chatInput.style.height = Math.min(chatInput.scrollHeight, 112) + "px";
+  });
+  chatInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      chatForm.requestSubmit();
+    }
+  });
+  chatWidget.querySelectorAll("[data-chat-prompt]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      setChatOpen(true);
+      sendChatMessage(button.dataset.chatPrompt);
+    });
+  });
+
   var cookieKey = "wedesign-cookie-consent";
 
   function readCookieConsent() {
@@ -30,6 +179,8 @@
     if (analytics) analytics.checked = consent ? Boolean(consent.analytics) : false;
     if (marketing) marketing.checked = consent ? Boolean(consent.marketing) : false;
     dialog.hidden = false;
+    document.documentElement.classList.add("modal-open");
+    document.body.classList.add("modal-open");
     var heading = document.getElementById("cookie-preferences-heading");
     if (heading) heading.focus();
   }
@@ -37,6 +188,8 @@
   function closeCookiePreferences() {
     var dialog = document.getElementById("cookie-preferences");
     if (dialog) dialog.hidden = true;
+    document.documentElement.classList.remove("modal-open");
+    document.body.classList.remove("modal-open");
   }
 
   var cookieConsent = readCookieConsent();
@@ -278,6 +431,8 @@
       nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.documentElement.classList.toggle("menu-open", open);
+      document.body.classList.toggle("menu-open", open);
     }
 
     toggle.addEventListener("click", function () {
@@ -285,6 +440,15 @@
     });
     nav.addEventListener("click", function (event) {
       if (event.target.closest("a")) setMenuOpen(false);
+    });
+    document.addEventListener("click", function (event) {
+      if (
+        toggle.getAttribute("aria-expanded") === "true" &&
+        !nav.contains(event.target) &&
+        !toggle.contains(event.target)
+      ) {
+        setMenuOpen(false);
+      }
     });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
@@ -295,6 +459,48 @@
     window.addEventListener("resize", function () {
       if (window.innerWidth > 760) setMenuOpen(false);
     });
+
+    var menuTouchStartX = 0;
+    nav.addEventListener("touchstart", function (event) {
+      menuTouchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    nav.addEventListener("touchend", function (event) {
+      var menuTouchEndX = event.changedTouches[0].clientX;
+      if (menuTouchStartX - menuTouchEndX > 70) setMenuOpen(false);
+    }, { passive: true });
+  }
+
+  var processSteps = document.querySelectorAll(".home-process .steps li");
+  if (processSteps.length) {
+    var activateProcessStep = function (step) {
+      processSteps.forEach(function (item) {
+        item.classList.toggle("is-active", item === step);
+      });
+    };
+    processSteps.forEach(function (step) {
+      step.addEventListener("click", function () {
+        activateProcessStep(step);
+      });
+      step.addEventListener("mouseenter", function () {
+        if (window.matchMedia("(hover: hover)").matches) activateProcessStep(step);
+      });
+      step.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          activateProcessStep(step);
+        }
+      });
+    });
+  }
+
+  if (!document.querySelector(".mobile-action-bar")) {
+    var mobileActions = document.createElement("nav");
+    mobileActions.className = "mobile-action-bar";
+    mobileActions.setAttribute("aria-label", "Quick actions");
+    mobileActions.innerHTML =
+      '<a class="btn alt" href="planner.html">Build my plan</a>' +
+      '<a class="btn" href="contact.html">Get a quote</a>';
+    document.body.appendChild(mobileActions);
   }
 
   var plan = document.getElementById("plan");
