@@ -89,33 +89,65 @@
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
     var endpoint = document.querySelector('meta[name="chat-api-url"]');
-    var apiUrl = endpoint ? endpoint.content : "/api/chat";
-    fetch(apiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: message, history: chatHistory.slice(0, -1) })
-    })
-      .then(function (response) {
-        return response.json().catch(function () {
-          throw new Error("The assistant could not respond.");
-        }).then(function (payload) {
-          if (!response.ok) throw new Error(payload.error || "The assistant is temporarily unavailable.");
-          return payload;
+    var apiUrl = endpoint ? endpoint.content : "https://wedesign-web.onrender.com/api/chat";
+
+    function requestChat(attempt) {
+      var controller = typeof AbortController === "function" ? new AbortController() : null;
+      var timeout = controller ? window.setTimeout(function () { controller.abort(); }, 30000) : null;
+
+      return fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: message, history: chatHistory.slice(0, -1) }),
+        signal: controller ? controller.signal : undefined
+      })
+        .then(function (response) {
+          window.clearTimeout(timeout);
+          return response.json().catch(function () {
+            throw new Error("The assistant could not respond.");
+          }).then(function (payload) {
+            if (!response.ok) {
+              if (attempt === 1 && (response.status === 502 || response.status === 503 || response.status >= 500)) {
+                return null;
+              }
+              throw new Error(payload.error || "The assistant is temporarily unavailable.");
+            }
+            return payload;
+          });
+        })
+        .catch(function (error) {
+          window.clearTimeout(timeout);
+          if (attempt === 1) return null;
+          throw error;
+        });
+    }
+
+    requestChat(1)
+      .then(function (payload) {
+        if (payload) return payload;
+        return new Promise(function (resolve) {
+          window.setTimeout(resolve, 1200);
+        }).then(function () {
+          return requestChat(2);
         });
       })
       .then(function (payload) {
         typing.remove();
-        var reply = payload.reply || "How else can I help?";
+        var reply = payload && payload.reply ? payload.reply : "How else can I help?";
         appendChatMessage("assistant", reply);
         chatHistory.push({ role: "assistant", content: reply });
       })
       .catch(function (error) {
         typing.remove();
-        appendChatMessage("assistant", error.message || "The assistant is temporarily unavailable.");
+        appendChatMessage(
+          "assistant",
+          "I’m having trouble connecting right now. Please try again in a moment or use the contact page."
+        );
       })
       .finally(function () {
         chatBusy = false;
         chatInput.disabled = false;
+        chatInput.focus();
       });
   }
 
