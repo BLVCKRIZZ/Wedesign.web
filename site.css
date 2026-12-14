@@ -74,7 +74,7 @@ body { overflow-x: clip; margin: 0; background: var(--bg); color: var(--fg); fon
 }
 .chat-launcher {
   display: flex;
-  min-height: 52px;
+  min-height: 68px;
   align-items: center;
   gap: 9px;
   border: 1px solid color-mix(in srgb, var(--accent) 70%, var(--ink));
@@ -96,18 +96,20 @@ body { overflow-x: clip; margin: 0; background: var(--bg); color: var(--fg); fon
 .chat-launcher-icon {
   position: relative;
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 64px;
+  height: 64px;
   flex: 0 0 auto;
   place-items: center;
   border: 0;
   border-radius: 50%;
   background: transparent;
+  overflow: visible;
 }
 .chat-launcher-icon img {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 82px;
+  height: 82px;
+  max-width: none;
   object-fit: contain;
   object-position: center;
 }
@@ -273,8 +275,9 @@ body { overflow-x: clip; margin: 0; background: var(--bg); color: var(--fg); fon
     bottom: 76px;
   }
   .chat-launcher {
-    width: 52px;
-    padding: 7px;
+    width: 72px;
+    min-height: 72px;
+    padding: 4px;
   }
   .chat-launcher-label {
     position: absolute;
