@@ -715,101 +715,29 @@ footer nav a:hover { color: var(--accent); }
 .service-visual {
   position: relative;
   display: block;
-  height: 92px;
+  height: 132px;
   margin: 4px 0 18px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: color-mix(in srgb, var(--accent) 5%, var(--card));
   transition: transform 220ms var(--ease-out), background 180ms ease;
+  overflow: hidden;
 }
+.abstract-visual { display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 7%, var(--card)), var(--card)); }
+.abstract-icon { width: min(88%, 220px); height: 112px; overflow: visible; }
+.abstract-icon * { vector-effect: non-scaling-stroke; }
+.abstract-icon .icon-shell { fill: color-mix(in srgb, var(--accent) 4%, var(--card)); stroke: color-mix(in srgb, var(--accent) 24%, var(--line)); stroke-width: 1.5; }
+.abstract-icon .icon-screen { fill: var(--card); stroke: var(--accent); stroke-width: 1.5; }
+.abstract-icon .icon-bag { fill: color-mix(in srgb, var(--accent) 8%, var(--card)); stroke: var(--accent); stroke-width: 1.5; }
+.abstract-icon .icon-line { stroke: color-mix(in srgb, var(--accent) 70%, var(--fg)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.abstract-icon .icon-dot { fill: color-mix(in srgb, var(--accent) 12%, var(--card)); stroke: var(--accent); stroke-width: 1.5; }
+.abstract-icon .icon-ring { stroke: var(--accent); stroke-width: 1.5; }
+.abstract-icon .icon-pointer { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.home-services .item:hover .abstract-icon { transform: translateY(-2px); }
+.abstract-icon { transition: transform 220ms var(--ease-out); }
 .home-services .item:hover .service-visual {
   transform: translateY(-2px);
   background: color-mix(in srgb, var(--accent) 9%, var(--card));
-}
-.service-visual i,
-.service-visual b,
-.service-visual em {
-  position: absolute;
-  display: block;
-  font-style: normal;
-}
-.service-visual-site i {
-  inset: 14px 18px;
-  border: 1px solid var(--accent);
-  border-radius: 3px;
-  background: repeating-linear-gradient(0deg, transparent 0 14px, color-mix(in srgb, var(--accent) 22%, transparent) 14px 15px);
-}
-.service-visual-site b {
-  top: 27px;
-  left: 30px;
-  width: 32%;
-  height: 7px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-.service-visual-site em {
-  right: 26px;
-  bottom: 28px;
-  width: 31%;
-  height: 28px;
-  border: 1px solid var(--accent);
-  border-radius: 3px;
-}
-.service-visual-shop i {
-  bottom: 18px;
-  left: 50%;
-  width: 58px;
-  height: 52px;
-  transform: translateX(-50%);
-  border: 1px solid var(--accent);
-  border-radius: 3px;
-  background: var(--card);
-}
-.service-visual-shop b {
-  bottom: 18px;
-  left: 50%;
-  width: 36px;
-  height: 8px;
-  transform: translateX(-50%);
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  background: var(--card);
-}
-.service-visual-shop em {
-  top: 25px;
-  left: calc(50% - 21px);
-  width: 42px;
-  height: 31px;
-  border: 1px solid var(--accent);
-  border-bottom: 0;
-  border-radius: 21px 21px 0 0;
-}
-.service-visual-care i {
-  inset: 18px 20px;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  border-right-color: transparent;
-  transform: rotate(-18deg);
-}
-.service-visual-care b {
-  top: 37px;
-  left: 50%;
-  width: 36px;
-  height: 36px;
-  transform: translate(-50%, -50%);
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  background: var(--card);
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 8%, transparent);
-}
-.service-visual-care em {
-  top: 30px;
-  left: calc(50% - 4px);
-  width: 8px;
-  height: 13px;
-  border-right: 2px solid var(--accent);
-  border-bottom: 2px solid var(--accent);
-  transform: rotate(45deg);
 }
 .home-services .item .item-link {
   display: inline-block;
