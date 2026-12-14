@@ -21,7 +21,7 @@
   chatWidget.innerHTML =
     '<button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Open website assistant">' +
       '<span class="chat-launcher-icon" aria-hidden="true">' +
-        '<img src="assets/design nobg.png" alt="" width="1408" height="768">' +
+        '<img src="assets/wedesign-icon-512.png" alt="" width="512" height="512">' +
       '</span>' +
       '<span class="chat-launcher-label">Ask us</span>' +
     '</button>' +
