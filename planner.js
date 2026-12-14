@@ -276,6 +276,36 @@
         "Content readiness: " + readinessLabels[readiness].toLowerCase() + "." +
         (media.length ? " I already have " + media.map(function (item) { return mediaLabels[item].toLowerCase(); }).join(", ") + "." : "")
       );
+
+      var fullPlanBrief = [
+        "Website plan: " + packageName,
+        "Website type: " + typeLabels[type],
+        "Expected size: " + pageLabels[pageCount],
+        "Content readiness: " + readinessLabels[readiness],
+        "Estimated starting price: " + (packageName === "Custom" ? "Custom scope - price confirmed after review" : "From R" + details.price.toLocaleString("en-ZA")),
+        "",
+        "Project goals:",
+        goals.length ? goals.map(function (goal) { return "- " + goalLabels[goal]; }).join("\n") : "- No goals selected",
+        "",
+        "Visual material already available:",
+        media.length ? media.map(function (item) { return "- " + mediaLabels[item]; }).join("\n") : "- No visual material selected",
+        "",
+        "Package foundation:",
+        details.features.map(function (feature) { return "- " + feature; }).join("\n"),
+        "",
+        "Deliverables:",
+        details.deliverables.map(function (deliverable) { return "- " + deliverable; }).join("\n"),
+        "",
+        "Information needed:",
+        clientInputs.map(function (input) { return "- " + input; }).join("\n"),
+        "",
+        "Indicative timing:",
+        details.timeline,
+        "",
+        "Notes:",
+        notes.map(function (note) { return "- " + note; }).join("\n")
+      ].join("\n");
+      quoteParams.set("planBrief", fullPlanBrief);
       quoteLink.href = "contact.html?" + quoteParams.toString();
       quoteLink.textContent = "Get a quote for " + (packageName === "Custom" ? "a custom project" : packageName);
     }

@@ -602,6 +602,7 @@
       if (params.has("pages")) bodyParts.push("Expected size: " + params.get("pages"));
       if (params.has("readiness")) bodyParts.push("Content readiness: " + params.get("readiness"));
       if (params.has("summary")) bodyParts.push("Website planner details:\n" + params.get("summary"));
+      if (params.has("planBrief")) bodyParts.push("Complete website plan:\n" + params.get("planBrief"));
       bodyParts.push("Project message:\n" + data.get("msg"));
       var body = bodyParts.join("\n");
       var subject = "Quote request from " + data.get("name");
