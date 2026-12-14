@@ -1229,6 +1229,19 @@ footer nav a:hover { color: var(--accent); }
   font-size: 13px;
   white-space: nowrap;
 }
+.cookie-banner-close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+  font: 300 24px/1 var(--font-body);
+}
 .cookie-preferences {
   position: fixed;
   z-index: 950;
@@ -2361,10 +2374,21 @@ nav {
   }
 
   .cookie-banner {
+    position: fixed;
     right: 10px;
     bottom: 10px;
     left: 10px;
     padding: 14px;
+  }
+
+  .cookie-banner-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+
+  .cookie-banner-copy {
+    padding-right: 42px;
   }
 
   .cookie-banner-actions {

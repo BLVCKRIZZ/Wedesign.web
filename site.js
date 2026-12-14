@@ -226,23 +226,23 @@
     document.body.classList.remove("modal-open");
   }
 
-  var cookieConsent = readCookieConsent();
   if (!document.getElementById("cookie-banner")) {
     var banner = document.createElement("aside");
     banner.id = "cookie-banner";
     banner.className = "cookie-banner";
     banner.setAttribute("role", "region");
     banner.setAttribute("aria-label", "Cookie consent");
-    banner.hidden = Boolean(cookieConsent);
+    banner.hidden = false;
     banner.innerHTML =
       '<div class="cookie-banner-copy">' +
         '<strong>Cookie choices</strong>' +
-        '<p>We use essential browser storage to remember your theme and consent choices. Optional analytics or marketing cookies are not currently used.</p>' +
+        '<p>Essential browser storage remembers theme and consent choices. Optional analytics or marketing cookies are not currently used. By continuing, please review our <a href="privacy.html">Privacy Notice</a>, <a href="cookies.html">Cookie Policy</a> and <a href="terms.html">Website Project Terms</a>.</p>' +
       '</div>' +
       '<div class="cookie-banner-actions">' +
         '<button type="button" class="btn" id="accept-cookies">Accept all</button>' +
         '<button type="button" class="btn alt" id="reject-cookies">Reject optional</button>' +
         '<button type="button" class="text-button" id="customise-cookies">Cookie settings</button>' +
+        '<button type="button" class="cookie-banner-close" id="close-cookie-banner" aria-label="Close cookie notice">×</button>' +
       '</div>';
     document.body.appendChild(banner);
   }
@@ -274,6 +274,7 @@
   var customiseCookies = document.getElementById("customise-cookies");
   var savePreferences = document.getElementById("save-cookie-preferences");
   var closePreferences = document.getElementById("close-cookie-preferences");
+  var closeBanner = document.getElementById("close-cookie-banner");
 
   if (acceptCookies) acceptCookies.addEventListener("click", function () {
     saveCookieConsent({ necessary: true, analytics: true, marketing: true });
@@ -298,11 +299,18 @@
     closeCookiePreferences();
   });
   if (closePreferences) closePreferences.addEventListener("click", closeCookiePreferences);
+  if (closeBanner) closeBanner.addEventListener("click", function () {
+    document.getElementById("cookie-banner").hidden = true;
+  });
   document.querySelectorAll("[data-cookie-settings]").forEach(function (button) {
     button.addEventListener("click", openCookiePreferences);
   });
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") closeCookiePreferences();
+    if (event.key === "Escape") {
+      var banner = document.getElementById("cookie-banner");
+      if (banner) banner.hidden = true;
+    }
   });
 
   document.querySelectorAll("footer").forEach(function (footer) {
