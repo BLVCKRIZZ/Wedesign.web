@@ -226,13 +226,22 @@
     document.body.classList.remove("modal-open");
   }
 
+  var cookieBannerSessionKey = "wedesign-cookie-banner-dismissed";
+  var sessionBannerDismissed = false;
+  try {
+    sessionBannerDismissed = window.sessionStorage.getItem(cookieBannerSessionKey) === "true";
+  } catch (error) {
+    sessionBannerDismissed = false;
+  }
+  var cookieConsent = readCookieConsent();
+
   if (!document.getElementById("cookie-banner")) {
     var banner = document.createElement("aside");
     banner.id = "cookie-banner";
     banner.className = "cookie-banner";
     banner.setAttribute("role", "region");
     banner.setAttribute("aria-label", "Cookie consent");
-    banner.hidden = false;
+    banner.hidden = Boolean(cookieConsent) || sessionBannerDismissed;
     banner.innerHTML =
       '<div class="cookie-banner-copy">' +
         '<strong>Cookie choices</strong>' +
@@ -276,14 +285,24 @@
   var closePreferences = document.getElementById("close-cookie-preferences");
   var closeBanner = document.getElementById("close-cookie-banner");
 
+  function dismissCookieBanner() {
+    var banner = document.getElementById("cookie-banner");
+    if (banner) banner.hidden = true;
+    try {
+      window.sessionStorage.setItem(cookieBannerSessionKey, "true");
+    } catch (error) {
+      console.warn("The cookie notice could not be remembered for this tab.", error);
+    }
+  }
+
   if (acceptCookies) acceptCookies.addEventListener("click", function () {
     saveCookieConsent({ necessary: true, analytics: true, marketing: true });
-    document.getElementById("cookie-banner").hidden = true;
+    dismissCookieBanner();
     closeCookiePreferences();
   });
   if (rejectCookies) rejectCookies.addEventListener("click", function () {
     saveCookieConsent({ necessary: true, analytics: false, marketing: false });
-    document.getElementById("cookie-banner").hidden = true;
+    dismissCookieBanner();
     closeCookiePreferences();
   });
   if (customiseCookies) customiseCookies.addEventListener("click", openCookiePreferences);
@@ -295,21 +314,18 @@
       analytics: analytics ? analytics.checked : false,
       marketing: marketing ? marketing.checked : false
     });
-    document.getElementById("cookie-banner").hidden = true;
+    dismissCookieBanner();
     closeCookiePreferences();
   });
   if (closePreferences) closePreferences.addEventListener("click", closeCookiePreferences);
-  if (closeBanner) closeBanner.addEventListener("click", function () {
-    document.getElementById("cookie-banner").hidden = true;
-  });
+  if (closeBanner) closeBanner.addEventListener("click", dismissCookieBanner);
   document.querySelectorAll("[data-cookie-settings]").forEach(function (button) {
     button.addEventListener("click", openCookiePreferences);
   });
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeCookiePreferences();
     if (event.key === "Escape") {
-      var banner = document.getElementById("cookie-banner");
-      if (banner) banner.hidden = true;
+      closeCookiePreferences();
+      dismissCookieBanner();
     }
   });
 
