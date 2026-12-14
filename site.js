@@ -568,7 +568,7 @@
       var body = "Name: " + data.get("name") + "\nEmail: " + data.get("email") +
         "\nPackage: " + data.get("plan") + "\nConsent to be contacted: Yes" +
         "\n\n" + data.get("msg");
-      window.location.href = "mailto:hello@wedesign.web?subject=" +
+      window.location.href = "mailto:info.wedesign.web@gmail.com?subject=" +
         encodeURIComponent("Quote request from " + data.get("name")) +
         "&body=" + encodeURIComponent(body);
     });

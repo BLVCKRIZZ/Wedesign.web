@@ -325,7 +325,7 @@
       "- Final website ownership is handed over after final payment, subject to third-party account terms.",
       "",
       "Wedesign.web",
-      "hello@wedesign.web",
+      "info.wedesign.web@gmail.com",
       "wedesign.web"
     ].join("\n");
     var file = new Blob([content], { type: "text/plain;charset=utf-8" });
