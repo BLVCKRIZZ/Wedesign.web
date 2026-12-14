@@ -113,6 +113,11 @@ body { overflow-x: clip; margin: 0; background: var(--bg); color: var(--fg); fon
   object-fit: contain;
   object-position: center;
 }
+.chat-launcher-icon picture {
+  display: block;
+  width: 58px;
+  height: 58px;
+}
 .chat-panel {
   position: absolute;
   right: 0;
