@@ -20,7 +20,9 @@
   chatWidget.setAttribute("aria-label", "Wedesign website assistant");
   chatWidget.innerHTML =
     '<button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Open website assistant">' +
-      '<span class="chat-launcher-icon" aria-hidden="true"></span>' +
+      '<span class="chat-launcher-icon" aria-hidden="true">' +
+        '<img src="assets/design nobg.png" alt="" width="1408" height="768">' +
+      '</span>' +
       '<span class="chat-launcher-label">Ask us</span>' +
     '</button>' +
     '<section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>' +

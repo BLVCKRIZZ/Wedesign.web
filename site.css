@@ -95,32 +95,21 @@ body { overflow-x: clip; margin: 0; background: var(--bg); color: var(--fg); fon
 }
 .chat-launcher-icon {
   position: relative;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgb(255 255 255 / 30%);
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / 14%);
+  background: transparent;
 }
-.chat-launcher-icon::before {
-  position: absolute;
-  top: 9px;
-  left: 8px;
-  width: 18px;
-  height: 13px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  content: "";
-}
-.chat-launcher-icon::after {
-  position: absolute;
-  bottom: 8px;
-  left: 12px;
-  width: 7px;
-  height: 7px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(28deg);
-  content: "";
+.chat-launcher-icon img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  object-position: center;
 }
 .chat-panel {
   position: absolute;
