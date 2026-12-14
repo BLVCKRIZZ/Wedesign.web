@@ -15,6 +15,19 @@
   window.addEventListener("resize", updateScrollProgress);
   updateScrollProgress();
 
+  var footer = document.querySelector("footer");
+  if (footer && !footer.querySelector(".footer-contact")) {
+    var footerContact = document.createElement("div");
+    footerContact.className = "footer-contact";
+    footerContact.innerHTML =
+      '<a href="tel:+27720675927">+27 72 067 5927</a>' +
+      '<span aria-hidden="true">·</span>' +
+      '<a href="https://wa.me/27720675927" target="_blank" rel="noopener">WhatsApp</a>' +
+      '<span aria-hidden="true">·</span>' +
+      '<a href="mailto:info.wedesign.web@gmail.com">info.wedesign.web@gmail.com</a>';
+    footer.insertBefore(footerContact, footer.querySelector("nav"));
+  }
+
   var chatWidget = document.createElement("aside");
   chatWidget.className = "chat-widget";
   chatWidget.setAttribute("aria-label", "Wedesign website assistant");
@@ -31,12 +44,12 @@
         '<button class="chat-close" type="button" aria-label="Close website assistant">×</button>' +
       '</header>' +
       '<div class="chat-messages" aria-live="polite" aria-relevant="additions">' +
-        '<div class="chat-message chat-message-assistant"><p>Hi! I can help you choose a package, understand the process or map out the right website plan.</p></div>' +
+        '<div class="chat-message chat-message-assistant"><p>Hi! I can help you choose a package, understand the process or map out the right website plan. You can also reach us at +27 72 067 5927 or info.wedesign.web@gmail.com.</p></div>' +
       '</div>' +
       '<div class="chat-quick-actions" aria-label="Suggested questions">' +
         '<button type="button" data-chat-prompt="Which package is right for a small business?">Choose a package</button>' +
         '<button type="button" data-chat-prompt="How does the website process work?">How it works</button>' +
-        '<button type="button" data-chat-prompt="Help me plan a website for my business.">Plan a website</button>' +
+        '<button type="button" data-chat-prompt="What are your contact details?">Contact details</button>' +
       '</div>' +
       '<form class="chat-form">' +
         '<label class="sr-only" for="chat-input">Message the Wedesign assistant</label>' +
