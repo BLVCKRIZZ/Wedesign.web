@@ -6,6 +6,17 @@
   <title>Wedesign.web | Professional website design for growing businesses</title>
   <meta name="description" content="Custom, mobile-first websites for businesses worldwide. Explore clear ZAR starting prices, build a private website plan or compare the right package.">
   <meta name="theme-color" content="#18202a">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("wedesign-theme");
+        document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+        document.documentElement.style.backgroundColor = theme === "dark" ? "#121820" : "#f7f8fa";
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    }());
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Wedesign.web">
@@ -22,9 +33,9 @@
   <link rel="icon" href="assets/wedesign-favicon-16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="assets/wedesign-icon-180.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="site.css?v=44">
+  <link rel="stylesheet" href="site.css?v=45">
   <link rel="preload" as="image" type="image/webp" href="assets/studio-preview.webp" fetchpriority="high">
-  <script src="site.js?v=20" defer></script>
+  <script src="site.js?v=21" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
