@@ -570,6 +570,11 @@
     }
   }
 
+  var projectMessage = document.querySelector("#quote-form textarea[name='msg']");
+  if (projectMessage && params.has("summary") && !projectMessage.value) {
+    projectMessage.value = params.get("summary");
+  }
+
   document.querySelectorAll("[data-plan]").forEach(function (link) {
     link.addEventListener("click", function () {
       if (plan) plan.value = link.dataset.plan;

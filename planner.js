@@ -251,6 +251,34 @@
       packageLink.textContent = packageName === "Custom" ? "Discuss a custom project" : "Compare " + packageName;
     }
 
+    var quoteLink = document.getElementById("quote-plan-link");
+    if (quoteLink) {
+      var quoteParams = new URLSearchParams();
+      quoteParams.set("plan", packageName);
+      quoteParams.set("siteType", type);
+      quoteParams.set("pages", pageLabels[pageCount]);
+      quoteParams.set("readiness", readinessLabels[readiness]);
+      if (goals.length) {
+        goals.forEach(function (goal) {
+          quoteParams.append("goal", goal);
+        });
+      }
+      if (media.length) {
+        media.forEach(function (item) {
+          quoteParams.append("media", item);
+        });
+      }
+      quoteParams.set("summary",
+        "I would like a " + typeLabels[type].toLowerCase() +
+        " (" + pageLabels[pageCount].toLower() + "). " +
+        (goals.length ? "My priorities are: " + goals.map(function (goal) { return goalLabels[goal].toLowerCase(); }).join(", ") + ". " : "") +
+        "Content readiness: " + readinessLabels[readiness].toLowerCase() + "." +
+        (media.length ? " I already have " + media.map(function (item) { return mediaLabels[item].toLowerCase(); }).join(", ") + "." : "")
+      );
+      quoteLink.href = "contact.html?" + quoteParams.toString();
+      quoteLink.textContent = "Get a quote for " + (packageName === "Custom" ? "a custom project" : packageName);
+    }
+
     return {
       packageName: packageName,
       description: details.description,
