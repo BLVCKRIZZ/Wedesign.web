@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#f7f8fa}html[data-theme="dark"]{background:#121820;color-scheme:dark}body{margin:0}</style>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("wedesign-theme");
+        document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+        document.documentElement.style.backgroundColor = theme === "dark" ? "#121820" : "#f7f8fa";
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    }());
+  </script>
   <title>Cookie policy | Wedesign.web</title>
   <meta name="description" content="Information about essential browser storage and optional cookie categories used on Wedesign.web.">
   <meta name="robots" content="index,follow">
@@ -12,8 +24,8 @@
   <link rel="icon" href="assets/wedesign-favicon-16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="assets/wedesign-icon-180.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="site.css?v=44">
-  <script src="site.js?v=19" defer></script>
+  <link rel="stylesheet" href="site.css?v=46">
+  <script src="site.js?v=22" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
